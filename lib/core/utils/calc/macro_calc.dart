@@ -20,26 +20,31 @@ class MacroCalc {
   static double getTotalCarbsGoal(
     double totalCalorieGoal, {
     double? userCarbsGoal,
+    double? manualGrams,
   }) =>
+      manualGrams ??
       (totalCalorieGoal * (userCarbsGoal ?? defaultCarbsPercentageGoal)) /
-      carbsKcalPerGram;
+          carbsKcalPerGram;
 
   /// Calculate the total fats goal based on the total calorie goal
   /// Uses the default percentage if the user has not set a goal
   static double getTotalFatsGoal(
     double totalCalorieGoal, {
     double? userFatsGoal,
+    double? manualGrams,
   }) =>
+      manualGrams ??
       (totalCalorieGoal * (userFatsGoal ?? defaultFatsPercentageGoal)) /
-      fatKcalPerGram;
+          fatKcalPerGram;
 
   /// Calculate the total proteins goal based on the total calorie goal
   /// Uses the default percentage if the user has not set a goal
   static double getTotalProteinsGoal(
     double totalCalorieGoal, {
     double? userProteinsGoal,
+    double? manualGrams,
   }) =>
-      (totalCalorieGoal *
-          (userProteinsGoal ?? defaultProteinsPercentageGoal)) /
-      proteinKcalPerGram;
+      manualGrams ??
+      (totalCalorieGoal * (userProteinsGoal ?? defaultProteinsPercentageGoal)) /
+          proteinKcalPerGram;
 }

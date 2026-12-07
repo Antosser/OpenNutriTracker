@@ -207,6 +207,33 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     return config.userFatGoalPct;
   }
 
+  /// Manual daily targets, or null where the target is calculated. The
+  /// energy target is returned in kcal.
+  Future<({double? kcal, double? carbs, double? protein, double? fat})>
+  getManualGoals() async {
+    final config = await _getConfigUsecase.getConfig();
+    return (
+      kcal: config.manualKcalGoal,
+      carbs: config.manualCarbGoalGrams,
+      protein: config.manualProteinGoalGrams,
+      fat: config.manualFatGoalGrams,
+    );
+  }
+
+  Future<void> setManualGoals({
+    double? kcal,
+    double? carbs,
+    double? protein,
+    double? fat,
+  }) async {
+    await _addConfigUsecase.setManualGoals(
+      kcal: kcal,
+      carbsGrams: carbs,
+      proteinGrams: protein,
+      fatGrams: fat,
+    );
+  }
+
   Future<void> setKcalAdjustment(double kcalAdjustment) async {
     await _addConfigUsecase.setConfigKcalAdjustment(kcalAdjustment);
   }

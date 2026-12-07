@@ -56,6 +56,18 @@ class AddConfigUsecase {
     await _configRepository.setConfigKcalAdjustment(kcalAdjustment);
   }
 
+  Future<void> setManualGoals({
+    required double? kcal,
+    required double? carbsGrams,
+    required double? proteinGrams,
+    required double? fatGrams,
+  }) => _configRepository.setManualGoals(
+    kcal: kcal,
+    carbsGrams: carbsGrams,
+    proteinGrams: proteinGrams,
+    fatGrams: fatGrams,
+  );
+
   Future<void> setConfigMacroGoalPct(
     double carbGoalPct,
     double proteinGoalPct,

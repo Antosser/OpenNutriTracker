@@ -21,8 +21,7 @@ class CalorieGoalCalc {
   static double getDailyKcalLeft(
     double totalKcalGoal,
     double totalKcalIntake,
-  ) =>
-      totalKcalGoal - totalKcalIntake;
+  ) => totalKcalGoal - totalKcalIntake;
 
   static double getTdee(UserEntity userEntity) =>
       TDEECalc.getTDEEKcalIOM2005(userEntity);
@@ -35,7 +34,11 @@ class CalorieGoalCalc {
     double totalKcalActivities, {
     double? kcalUserAdjustment,
     bool caloriesTaperEnabled = false,
+    double? manualKcalGoal,
   }) {
+    // A manual target replaces the calculated base; burned activity kcal
+    // still add on top, as they do for the calculated goal.
+    if (manualKcalGoal != null) return manualKcalGoal + totalKcalActivities;
     final baseAdjustment = getKcalGoalAdjustment(
       userEntity.goal,
       weeklyWeightGoalKg: userEntity.weeklyWeightGoalKg,
@@ -53,8 +56,10 @@ class CalorieGoalCalc {
         totalKcalActivities;
   }
 
-  static double getKcalGoalAdjustment(UserWeightGoalEntity goal,
-      {double? weeklyWeightGoalKg}) {
+  static double getKcalGoalAdjustment(
+    UserWeightGoalEntity goal, {
+    double? weeklyWeightGoalKg,
+  }) {
     if (weeklyWeightGoalKg != null) {
       return weeklyWeightGoalKg * _kcalPerKgPerWeekDaily;
     }
@@ -145,7 +150,8 @@ class CalorieGoalCalc {
     required UserGenderEntity gender,
     CaloriesProfileEntity? caloriesProfile,
   }) {
-    final usesMaleFloor = gender == UserGenderEntity.male ||
+    final usesMaleFloor =
+        gender == UserGenderEntity.male ||
         caloriesProfile == CaloriesProfileEntity.testosteroneTypical;
     return usesMaleFloor
         ? Ranges.minRecommendedDailyKcalMale

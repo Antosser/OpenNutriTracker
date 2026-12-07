@@ -176,3 +176,13 @@ dev:
 # Run with the active profile wiped and reseeded with demo data (skips onboarding)
 dev_seed:
   fvm flutter run --flavor develop -t lib/dev/main_dev.dart
+
+# Build a signed release APK of the develop flavor (installs next to the
+# store app as ...develop). Needs android/key.properties (gitignored).
+build_apk:
+  fvm flutter build apk --release --flavor develop
+
+# Build the release APK, then install it on the connected device via adb.
+# Pass a serial when more than one device is attached: `just install_apk SERIAL`
+install_apk *SERIAL: build_apk
+  adb {{ if SERIAL != "" { "-s " + SERIAL } else { "" } }} install -r build/app/outputs/flutter-apk/app-develop-release.apk

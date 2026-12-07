@@ -220,6 +220,17 @@ class ConfigDBO extends HiveObject {
   // (`DeleteAllUserDataUsecase`). Null means no tip.
   @HiveField(42)
   bool? hasLeftTip;
+  // Manual daily targets. Each is independent; null means "calculate it
+  // automatically". When set, the value replaces the calculated goal. The
+  // kcal target is stored in kcal regardless of the display unit.
+  @HiveField(43)
+  double? manualKcalGoal;
+  @HiveField(44)
+  double? manualCarbGoalGrams;
+  @HiveField(45)
+  double? manualProteinGoalGrams;
+  @HiveField(46)
+  double? manualFatGoalGrams;
 
   ConfigDBO(
     this.hasAcceptedDisclaimer,

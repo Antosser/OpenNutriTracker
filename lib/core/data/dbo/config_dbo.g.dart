@@ -60,13 +60,17 @@ class ConfigDBOAdapter extends TypeAdapter<ConfigDBO> {
       )
       ..userCarbGoalPct = (fields[6] as num?)?.toDouble()
       ..userProteinGoalPct = (fields[7] as num?)?.toDouble()
-      ..userFatGoalPct = (fields[8] as num?)?.toDouble();
+      ..userFatGoalPct = (fields[8] as num?)?.toDouble()
+      ..manualKcalGoal = (fields[43] as num?)?.toDouble()
+      ..manualCarbGoalGrams = (fields[44] as num?)?.toDouble()
+      ..manualProteinGoalGrams = (fields[45] as num?)?.toDouble()
+      ..manualFatGoalGrams = (fields[46] as num?)?.toDouble();
   }
 
   @override
   void write(BinaryWriter writer, ConfigDBO obj) {
     writer
-      ..writeByte(43)
+      ..writeByte(47)
       ..writeByte(0)
       ..write(obj.hasAcceptedDisclaimer)
       ..writeByte(1)
@@ -152,7 +156,15 @@ class ConfigDBOAdapter extends TypeAdapter<ConfigDBO> {
       ..writeByte(41)
       ..write(obj.localeSyncSeeded)
       ..writeByte(42)
-      ..write(obj.hasLeftTip);
+      ..write(obj.hasLeftTip)
+      ..writeByte(43)
+      ..write(obj.manualKcalGoal)
+      ..writeByte(44)
+      ..write(obj.manualCarbGoalGrams)
+      ..writeByte(45)
+      ..write(obj.manualProteinGoalGrams)
+      ..writeByte(46)
+      ..write(obj.manualFatGoalGrams);
   }
 
   @override
@@ -234,7 +246,12 @@ ConfigDBO _$ConfigDBOFromJson(Map<String, dynamic> json) =>
       )
       ..userCarbGoalPct = (json['userCarbGoalPct'] as num?)?.toDouble()
       ..userProteinGoalPct = (json['userProteinGoalPct'] as num?)?.toDouble()
-      ..userFatGoalPct = (json['userFatGoalPct'] as num?)?.toDouble();
+      ..userFatGoalPct = (json['userFatGoalPct'] as num?)?.toDouble()
+      ..manualKcalGoal = (json['manualKcalGoal'] as num?)?.toDouble()
+      ..manualCarbGoalGrams = (json['manualCarbGoalGrams'] as num?)?.toDouble()
+      ..manualProteinGoalGrams = (json['manualProteinGoalGrams'] as num?)
+          ?.toDouble()
+      ..manualFatGoalGrams = (json['manualFatGoalGrams'] as num?)?.toDouble();
 
 Map<String, dynamic> _$ConfigDBOToJson(ConfigDBO instance) => <String, dynamic>{
   'hasAcceptedDisclaimer': instance.hasAcceptedDisclaimer,
@@ -282,6 +299,10 @@ Map<String, dynamic> _$ConfigDBOToJson(ConfigDBO instance) => <String, dynamic>{
   'trackedDaysOffsetMinutes': instance.trackedDaysOffsetMinutes,
   'localeSyncSeeded': instance.localeSyncSeeded,
   'hasLeftTip': instance.hasLeftTip,
+  'manualKcalGoal': instance.manualKcalGoal,
+  'manualCarbGoalGrams': instance.manualCarbGoalGrams,
+  'manualProteinGoalGrams': instance.manualProteinGoalGrams,
+  'manualFatGoalGrams': instance.manualFatGoalGrams,
 };
 
 const _$AppThemeDBOEnumMap = {

@@ -53,6 +53,10 @@ class ConfigDataSource {
         : ConfigDBO.empty();
     if (profile != null) {
       merged.userKcalAdjustment = profile.userKcalAdjustment;
+      merged.manualKcalGoal = profile.manualKcalGoal;
+      merged.manualCarbGoalGrams = profile.manualCarbGoalGrams;
+      merged.manualProteinGoalGrams = profile.manualProteinGoalGrams;
+      merged.manualFatGoalGrams = profile.manualFatGoalGrams;
       merged.userCarbGoalPct = profile.userCarbGoalPct;
       merged.userProteinGoalPct = profile.userProteinGoalPct;
       merged.userFatGoalPct = profile.userFatGoalPct;
@@ -70,6 +74,10 @@ class ConfigDataSource {
       // opted out of the health import with no watermark of its own, which
       // is what it is.
       merged.userKcalAdjustment = null;
+      merged.manualKcalGoal = null;
+      merged.manualCarbGoalGrams = null;
+      merged.manualProteinGoalGrams = null;
+      merged.manualFatGoalGrams = null;
       merged.userCarbGoalPct = null;
       merged.userProteinGoalPct = null;
       merged.userFatGoalPct = null;
@@ -198,6 +206,22 @@ class ConfigDataSource {
 
   Future<void> setConfigKcalAdjustment(double kcalAdjustment) async {
     await _update((c) => c.userKcalAdjustment = kcalAdjustment);
+  }
+
+  /// Sets the manual daily targets. A null argument clears that target so
+  /// it is calculated automatically again.
+  Future<void> setManualGoals({
+    required double? kcal,
+    required double? carbsGrams,
+    required double? proteinGrams,
+    required double? fatGrams,
+  }) async {
+    await _update((c) {
+      c.manualKcalGoal = kcal;
+      c.manualCarbGoalGrams = carbsGrams;
+      c.manualProteinGoalGrams = proteinGrams;
+      c.manualFatGoalGrams = fatGrams;
+    });
   }
 
   Future<void> setConfigCarbGoalPct(double carbGoalPct) async {

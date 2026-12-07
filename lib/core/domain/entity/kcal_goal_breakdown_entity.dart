@@ -115,6 +115,10 @@ class KcalGoalBreakdownEntity extends Equatable {
     double? userCarbsGoalPct,
     double? userFatsGoalPct,
     double? userProteinsGoalPct,
+    double? manualKcalGoal,
+    double? manualCarbsGrams,
+    double? manualFatsGrams,
+    double? manualProteinsGrams,
   }) {
     final palValue = PalCalc.getPALValueFromActivityCategory(user);
 
@@ -179,19 +183,23 @@ class KcalGoalBreakdownEntity extends Equatable {
       totalKcalActivities,
       kcalUserAdjustment: userKcalAdjustment,
       caloriesTaperEnabled: user.caloriesTaperEnabled,
+      manualKcalGoal: manualKcalGoal,
     );
 
     final carbsGrams = MacroCalc.getTotalCarbsGoal(
       totalGoal,
       userCarbsGoal: userCarbsGoalPct,
+      manualGrams: manualCarbsGrams,
     );
     final fatsGrams = MacroCalc.getTotalFatsGoal(
       totalGoal,
       userFatsGoal: userFatsGoalPct,
+      manualGrams: manualFatsGrams,
     );
     final proteinsGrams = MacroCalc.getTotalProteinsGoal(
       totalGoal,
       userProteinsGoal: userProteinsGoalPct,
+      manualGrams: manualProteinsGrams,
     );
 
     return KcalGoalBreakdownEntity(
@@ -216,7 +224,8 @@ class KcalGoalBreakdownEntity extends Equatable {
       manualKcalAdjustment: userKcalAdjustment ?? 0,
       activityKcal: totalKcalActivities,
       totalKcalGoal: totalGoal,
-      carbsFractionGoal: userCarbsGoalPct ?? MacroCalc.defaultCarbsPercentageGoal,
+      carbsFractionGoal:
+          userCarbsGoalPct ?? MacroCalc.defaultCarbsPercentageGoal,
       fatsFractionGoal: userFatsGoalPct ?? MacroCalc.defaultFatsPercentageGoal,
       proteinsFractionGoal:
           userProteinsGoalPct ?? MacroCalc.defaultProteinsPercentageGoal,

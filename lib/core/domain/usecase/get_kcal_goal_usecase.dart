@@ -44,6 +44,7 @@ class GetKcalGoalUsecase {
       user,
       totalKcalActivities,
       kcalUserAdjustment: config.userKcalAdjustment,
+      manualKcalGoal: config.manualKcalGoal,
       caloriesTaperEnabled: user.caloriesTaperEnabled,
     );
   }

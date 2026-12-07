@@ -13,6 +13,7 @@ class GetMacroGoalUsecase {
     return MacroCalc.getTotalCarbsGoal(
       totalCalorieGoal,
       userCarbsGoal: userCarbGoal,
+      manualGrams: config.manualCarbGoalGrams,
     );
   }
 
@@ -23,6 +24,7 @@ class GetMacroGoalUsecase {
     return MacroCalc.getTotalFatsGoal(
       totalCalorieGoal,
       userFatsGoal: userFatGoal,
+      manualGrams: config.manualFatGoalGrams,
     );
   }
 
@@ -33,6 +35,7 @@ class GetMacroGoalUsecase {
     return MacroCalc.getTotalProteinsGoal(
       totalCalorieGoal,
       userProteinsGoal: userProteinGoal,
+      manualGrams: config.manualProteinGoalGrams,
     );
   }
 }

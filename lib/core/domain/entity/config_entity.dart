@@ -37,6 +37,12 @@ class ConfigEntity extends Equatable {
   final bool usesImperialHeightUnits;
   final BodyWeightUnit bodyWeightUnit;
   final double? userKcalAdjustment;
+
+  /// Manual daily targets; null means calculated automatically.
+  final double? manualKcalGoal;
+  final double? manualCarbGoalGrams;
+  final double? manualProteinGoalGrams;
+  final double? manualFatGoalGrams;
   final double? userCarbGoalPct;
   final double? userProteinGoalPct;
   final double? userFatGoalPct;
@@ -240,6 +246,10 @@ class ConfigEntity extends Equatable {
     this.usesImperialHeightUnits = false,
     this.bodyWeightUnit = BodyWeightUnit.kg,
     this.userKcalAdjustment,
+    this.manualKcalGoal,
+    this.manualCarbGoalGrams,
+    this.manualProteinGoalGrams,
+    this.manualFatGoalGrams,
     this.userCarbGoalPct,
     this.userProteinGoalPct,
     this.userFatGoalPct,
@@ -352,6 +362,10 @@ class ConfigEntity extends Equatable {
               ? BodyWeightUnit.lb
               : BodyWeightUnit.kg),
     userKcalAdjustment: dbo.userKcalAdjustment,
+    manualKcalGoal: dbo.manualKcalGoal,
+    manualCarbGoalGrams: dbo.manualCarbGoalGrams,
+    manualProteinGoalGrams: dbo.manualProteinGoalGrams,
+    manualFatGoalGrams: dbo.manualFatGoalGrams,
     userCarbGoalPct: dbo.userCarbGoalPct,
     userProteinGoalPct: dbo.userProteinGoalPct,
     userFatGoalPct: dbo.userFatGoalPct,
@@ -467,6 +481,10 @@ class ConfigEntity extends Equatable {
     usesImperialHeightUnits,
     bodyWeightUnit,
     userKcalAdjustment,
+    manualKcalGoal,
+    manualCarbGoalGrams,
+    manualProteinGoalGrams,
+    manualFatGoalGrams,
     userCarbGoalPct,
     userProteinGoalPct,
     userFatGoalPct,

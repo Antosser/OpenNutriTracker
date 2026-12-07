@@ -49,6 +49,7 @@ import 'package:opennutritracker/features/settings/presentation/widgets/diary_da
 import 'package:opennutritracker/features/settings/presentation/widgets/kcal_adjustment_dialog.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/kcal_goal_info_screen.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/macro_split_dialog.dart';
+import 'package:opennutritracker/features/settings/presentation/widgets/manual_goals_dialog.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/nutrient_goals_screen.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/per_meal_kcal_share_dialog.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/settings_rows.dart';
@@ -335,6 +336,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         builder: (_) => const KcalGoalInfoScreen(),
                       ),
                     ),
+                  ),
+                  SettingsTile(
+                    identifier: 'settings-manual-goals',
+                    palette: palette,
+                    icon: Icons.tune_rounded,
+                    title: S.of(context).settingsManualGoalsLabel,
+                    onTap: () => _showManualGoalsDialog(context),
                   ),
                   SettingsTile(
                     identifier: 'settings-kcal-adjustment',
@@ -1038,6 +1046,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         profileBloc: _profileBloc,
         homeBloc: _homeBloc,
       ),
+    );
+  }
+
+  void _showManualGoalsDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) =>
+          ManualGoalsDialog(settingsBloc: _settingsBloc, homeBloc: _homeBloc),
     );
   }
 
